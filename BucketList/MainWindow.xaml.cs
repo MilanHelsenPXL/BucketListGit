@@ -1,0 +1,359 @@
+﻿using BucketList.Models;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace BucketList
+{
+    /// <summary>
+    /// Interaction logic for MainWindow.xaml
+    /// </summary>
+    public partial class MainWindow : Window
+    {
+        List<Country> _bucketList = new List<Country>();
+        private Dictionary<Place, int> _placeRatings = new Dictionary<Place, int>();
+
+        public MainWindow()
+        {
+            InitializeComponent();
+            CreateBucketList();
+            LoadBucketListInListBox();
+        }
+
+        private void RateButton_Click(object sender, RoutedEventArgs e)
+        {
+            Country country = (Country) countriesListBox.SelectedItem;
+            int index = dropDownComboBox.SelectedIndex;
+            Place place = country.Places[index];
+
+            bool isParsed = int.TryParse(placeRatingTextBox.Text, out int rating);
+            if (isParsed && rating < 11 && rating >= 0 && place.IsVisited)
+            {
+                Brush brush = new SolidColorBrush(Colors.White);
+                if (!_placeRatings.ContainsKey(place))
+                {
+                    _placeRatings.Add(place, rating);
+
+                    ratedPlacesListBox.Items.Add($"{place.Name} - {_placeRatings[place]}");
+                }
+                else
+                {
+                    index = ratedPlacesListBox.Items.IndexOf($"{place.Name} - {_placeRatings[place]}");
+                    ratedPlacesListBox.Items.RemoveAt(index);
+                    _placeRatings.Remove(place);
+                    ratedPlacesListBox.Items.Add($"{place.Name} - {rating}");
+                }
+            }
+            else
+            {
+                Brush brush = new SolidColorBrush(Colors.Red);
+                placeRatingTextBox.Background = brush;
+            }
+        }
+        private void CreateBucketList()
+        {
+            _bucketList = new List<Country>
+            {
+                new Country
+                {
+                    Name = "Japan",
+                    Places = new List<Place>
+                    {
+                        new Place
+                        {
+                            Name = "Mount Fuji",
+                            City = "Honshu",
+                            Description = "Japan's iconic volcanic peak, often snow-capped and surrounded by lakes.",
+                            ImageSource = "/images/mount-fuji.png"
+                        },
+                        new Place
+                        {
+                            Name = "Fushimi Inari Shrine",
+                            City = "Kyoto",
+                            Description = "Famous for thousands of vermillion torii gates winding up a mountain.",
+                            ImageSource = "/images/fushimi-inari-shrine.png"
+                        },
+                        new Place
+                        {
+                            Name = "Arashiyama Bamboo Grove",
+                            City = "Kyoto",
+                            Description = "A serene and surreal bamboo forest walkway.",
+                            ImageSource = "/images/arashiyama-bamboo-grove.png"
+                        }
+                    }
+                },
+
+                new Country
+                {
+                    Name = "Croatia",
+                    Places = new List<Place>
+                    {
+                        new Place
+                        {
+                            Name = "Krka Waterfalls",
+                            City = "Šibenik-Knin",
+                            Description = "A series of emerald waterfalls flowing through lush forests.",
+                            ImageSource = "/images/krka-waterfalls.png"
+                        },
+                        new Place
+                        {
+                            Name = "Plitvice Lakes",
+                            City = "Lika-Senj",
+                            Description = "16 terraced lakes connected by waterfalls, one of Croatia's biggest natural wonders.",
+                            ImageSource = "/images/plitvice-lakes.png"
+                        },
+                        new Place
+                        {
+                            Name = "Dubrovnik Old Town",
+                            City = "Dubrovnik",
+                            Description = "A walled medieval city overlooking the Adriatic Sea.",
+                            ImageSource = "/images/dubrovnik-old-town.png"
+                        }
+                    }
+                },
+
+                new Country
+                {
+                    Name = "Italy",
+                    Places = new List<Place>
+                    {
+                        new Place
+                        {
+                            Name = "Colosseum",
+                            City = "Rome",
+                            Description = "Ancient gladiator arena and one of the New Seven Wonders.",
+                            ImageSource = "/images/colosseum.png"
+                        },
+                        new Place
+                        {
+                            Name = "Cinque Terre",
+                            City = "Liguria",
+                            Description = "Five colourful villages perched on dramatic seaside cliffs.",
+                            ImageSource = "/images/cinque-terre.png"
+                        },
+                        new Place
+                        {
+                            Name = "Venice Canals",
+                            City = "Venice",
+                            Description = "Romantic waterways navigated by gondolas.",
+                            ImageSource = "/images/venice-canals.png"
+                        }
+                    }
+                },
+
+                new Country
+                {
+                    Name = "France",
+                    Places = new List<Place>
+                    {
+                        new Place
+                        {
+                            Name = "Eiffel Tower",
+                            City = "Paris",
+                            Description = "The world-famous symbol of Paris.",
+                            ImageSource = "/images/eiffel-tower.png"
+                        },
+                        new Place
+                        {
+                            Name = "Mont Saint-Michel",
+                            City = "Normandy",
+                            Description = "A medieval abbey rising dramatically from tidal waters.",
+                            ImageSource = "/images/mont-saint-michel.png"
+                        },
+                        new Place
+                        {
+                            Name = "Louvre Museum",
+                            City = "Paris",
+                            Description = "The world's largest art museum, home to the Mona Lisa.",
+                            ImageSource = "/images/louvre-museum.png"
+                        }
+                    }
+                },
+
+                new Country
+                {
+                    Name = "United States",
+                    Places = new List<Place>
+                    {
+                        new Place
+                        {
+                            Name = "Grand Canyon",
+                            City = "Arizona",
+                            Description = "Vast canyon carved by the Colorado River.",
+                            ImageSource = "/images/grand-canyon.png"
+                        },
+                        new Place
+                        {
+                            Name = "Times Square",
+                            City = "New York City",
+                            Description = "Iconic neon-lit intersection in Manhattan.",
+                            ImageSource = "/images/time-square.png"
+                        },
+                        new Place
+                        {
+                            Name = "Yellowstone National Park",
+                            City = "Wyoming",
+                            Description = "America's first national park, known for geysers and wildlife.",
+                            ImageSource = "/images/yellowstone.png"
+                        }
+                    }
+                },
+
+                new Country
+                {
+                    Name = "Australia",
+                    Places = new List<Place>
+                    {
+                        new Place
+                        {
+                            Name = "Great Barrier Reef",
+                            City = "Queensland",
+                            Description = "The world's largest coral reef system.",
+                            ImageSource = "/images/great-barrier-reef.png"
+                        },
+                        new Place
+                        {
+                            Name = "Sydney Opera House",
+                            City = "Sydney",
+                            Description = "A masterpiece of modern architecture.",
+                            ImageSource = "/images/sydney-opera-house.png"
+                        },
+                        new Place
+                        {
+                            Name = "Uluru",
+                            City = "Northern Territory",
+                            Description = "Sacred massive sandstone monolith.",
+                            ImageSource = "/images/uluru.png"
+                        }
+                    }
+                },
+
+                new Country
+                {
+                    Name = "Greece",
+                    Places = new List<Place>
+                    {
+                        new Place
+                        {
+                            Name = "Santorini",
+                            City = "Cyclades",
+                            Description = "Whitewashed houses, blue domes, and famous sunsets.",
+                            ImageSource = "/images/santorini.png"
+                        },
+                        new Place
+                        {
+                            Name = "Acropolis",
+                            City = "Athens",
+                            Description = "Ancient citadel overlooking Athens.",
+                            ImageSource = "/images/acropolis.png"
+                        },
+                        new Place
+                        {
+                            Name = "Meteora",
+                            City = "Thessaly",
+                            Description = "Clifftop monasteries perched on giant rock pillars.",
+                            ImageSource = "/images/meteora.png"
+                        }
+                    }
+                }
+            };
+        }
+
+        private void LoadBucketListInListBox()
+        {
+            foreach (Country country in _bucketList)
+            {
+                countriesListBox.Items.Add(country);
+            }
+
+            countriesListBox.SelectedIndex = 0;
+
+        }
+
+        private void countriesListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            Country country = (Country)countriesListBox.SelectedItem;
+            
+            LoadComboBoxItemsFromCountry(country);
+            LoadPlace(country.Places[dropDownComboBox.SelectedIndex]);
+        }
+
+        private void LoadComboBoxItemsFromCountry(Country selectedCountry)
+        {
+            if (dropDownComboBox.Items.Count < selectedCountry.Places.Count)
+            {
+                dropDownComboBox.Items.Add(selectedCountry.Places);
+
+            }
+            dropDownComboBox.SelectedIndex = 0;
+
+        }
+
+        private void dropDownComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            Country country = (Country)countriesListBox.SelectedItem;
+            int index = dropDownComboBox.SelectedIndex;
+            Place place = country.Places[index];
+            isVisitedCheckBox.IsChecked = false;
+            LoadPlace(place);
+            
+        }
+
+        private void LoadPlace(Place place)
+        {
+            placeImage.Source = new BitmapImage(new Uri(place.ImageSource, UriKind.Relative));
+
+            nameTextBlock.Text = place.Name;
+            cityTextBlock.Text = place.City;
+            DescriptionTextBlock.Text = place.Description;
+            if (place.IsVisited)
+            {
+                isVisitedCheckBox.IsChecked = true;
+            }
+            else
+            {
+                isVisitedCheckBox.IsChecked = false;
+            }
+
+            if (isVisitedCheckBox.IsChecked == true)
+            {
+                place.IsVisited = true;
+            }
+        }
+
+        private void isVisitedCheckBox_Checked(object sender, RoutedEventArgs e)
+        {
+            Country country = (Country)countriesListBox.SelectedItem;
+            int index = dropDownComboBox.SelectedIndex;
+            Place place = country.Places[index];
+            place.IsVisited = true;
+
+        }
+
+        private void isVisitedCheckBox_Unchecked(object sender, RoutedEventArgs e)
+        {
+            Country country = (Country)countriesListBox.SelectedItem;
+            int index = dropDownComboBox.SelectedIndex;
+            Place place = country.Places[index];
+            place.IsVisited = false;
+        }
+
+        private void placeRatingTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            Brush brush = new SolidColorBrush(Colors.White);
+            placeRatingTextBox.Background = brush;
+        }
+
+        private void ratedPlacesListBox_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+
+        }
+    }
+}
