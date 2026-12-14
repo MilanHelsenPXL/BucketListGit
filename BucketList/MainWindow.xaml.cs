@@ -30,7 +30,7 @@ namespace BucketList
 
         private void RateButton_Click(object sender, RoutedEventArgs e)
         {
-            Country country = (Country) countriesListBox.SelectedItem;
+            Country country = (Country)countriesListBox.SelectedItem;
             int index = dropDownComboBox.SelectedIndex;
             Place place = country.Places[index];
 
@@ -281,16 +281,18 @@ namespace BucketList
         private void countriesListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             Country country = (Country)countriesListBox.SelectedItem;
-            
+
             LoadComboBoxItemsFromCountry(country);
             LoadPlace(country.Places[dropDownComboBox.SelectedIndex]);
         }
 
         private void LoadComboBoxItemsFromCountry(Country selectedCountry)
         {
-            if (dropDownComboBox.Items.Count < selectedCountry.Places.Count)
+            dropDownComboBox.Items.Clear(); //Eerst je combobox leegmaken
+            //if (dropDownComboBox.Items.Count < selectedCountry.Places.Count)
+            foreach (var place in selectedCountry.Places)
             {
-                dropDownComboBox.Items.Add(selectedCountry.Places);
+                dropDownComboBox.Items.Add(place);
 
             }
             dropDownComboBox.SelectedIndex = 0;
@@ -301,10 +303,12 @@ namespace BucketList
         {
             Country country = (Country)countriesListBox.SelectedItem;
             int index = dropDownComboBox.SelectedIndex;
-            Place place = country.Places[index];
+            if (index > -1)
+            {
+                Place place = country.Places[index];
+                LoadPlace(place);
+            }
             isVisitedCheckBox.IsChecked = false;
-            LoadPlace(place);
-            
         }
 
         private void LoadPlace(Place place)
@@ -335,7 +339,7 @@ namespace BucketList
             int index = dropDownComboBox.SelectedIndex;
             Place place = country.Places[index];
             place.IsVisited = true;
-            
+
         }
 
         private void isVisitedCheckBox_Unchecked(object sender, RoutedEventArgs e)
