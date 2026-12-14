@@ -15,6 +15,7 @@ namespace BucketList
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    /// 
     public partial class MainWindow : Window
     {
         List<Country> _bucketList = new List<Country>();
@@ -334,7 +335,7 @@ namespace BucketList
             int index = dropDownComboBox.SelectedIndex;
             Place place = country.Places[index];
             place.IsVisited = true;
-
+            
         }
 
         private void isVisitedCheckBox_Unchecked(object sender, RoutedEventArgs e)
